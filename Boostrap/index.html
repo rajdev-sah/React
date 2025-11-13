@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg bg-primary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Calculator</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Link</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Dropdown
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Action</a></li>
+                  <li><a class="dropdown-item" href="#">Another action</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+      </nav>
+       
+     <!--  <img src="https://c8.alamy.com/comp/T52FR5/library-background-from-white-bookshelves-with-books-and-textbooks-learning-and-education-concept-3d-illustration-T52FR5.jpg" 
+      class="img-fluid" alt="Library">
+
+      <h1 class="text-center">Books</h1>
+      <div class="container mt-4">
+        <div class="d-flex flex-wrap gap-2">
+
+         
+          <div class="card">
+            <img src="data:image/png;base64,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" 
+              class="img-thumbnail" alt="Quotes">
+          <div class="card-body text-center">
+            <h5 class="card-title">Rs:120</h5>
+            </div>
+
+         </div> 
+         
+      
+      
+         <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCPwl87a4Lz2Pcv0JhK-jx9sF3DxiftkwGDg&s" 
+      class="rounded mx-auto d-block" alt="Power">
+      <div class="card-body text-center">
+        <h5 class="card-title">Rs:250</h5>
+        </div>
+
+     </div> 
+       
+     <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKy55Rr-I7g0U2u0IkmREzWblR-3ZrFWGOwQ&s" 
+      class="img-thumbnail" alt="motivate">
+      <div class="card-body text-center">
+        <h5 class="card-title">Rs:100</h5>
+        </div>
+
+     </div> 
+       
+     <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5Fk3--aB-W3uggoPSe0DfVDMh0ccXTovJIg&s" 
+      class="img-thumbnail" alt="Mind">
+      <div class="card-body text-center">
+        <h5 class="card-title">Rs:130</h5>
+        </div>
+
+     </div> 
+         
+     <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIKsc0ygpCKkIvLMr7utz7Ak8rOuW2dSoh-w&s" 
+      class="img-thumbnail" alt="Shit">
+      <div class="card-body text-center">
+        <h5 class="card-title">Rs:1900</h5>
+        </div>
+
+     </div> 
+        
+        </div>
+      </div>
+
+      <form class="col g-3 needs-validation" novalidate>
+        <div class="col-md-4">
+          <label for="validationCustom01" class="form-label">First name</label>
+          <input type="text" class="form-control" id="validationCustom01" value="Mark" required>
+          <div class="valid-feedback">
+            Looks good!
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label for="validationCustom02" class="form-label">Last name</label>
+          <input type="text" class="form-control" id="validationCustom02" value="Otto" required>
+          <div class="valid-feedback">
+            Looks good!
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label for="validationCustomUsername" class="form-label">Username</label>
+          <div class="input-group has-validation">
+            <span class="input-group-text" id="inputGroupPrepend">@</span>
+            <input type="text" class="form-control" id="validationCustomUsername" aria-describedby="inputGroupPrepend" required>
+            <div class="invalid-feedback">
+              Please choose a username.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label for="validationCustom03" class="form-label">City</label>
+          <input type="text" class="form-control" id="validationCustom03" required>
+          <div class="invalid-feedback">
+            Please provide a valid city.
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label for="validationCustom04" class="form-label">State</label>
+          <select class="form-select" id="validationCustom04" required>
+            <option selected disabled value="">Choose...</option>
+            <option>...</option>
+          </select>
+          <div class="invalid-feedback">
+            Please select a valid state.
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label for="validationCustom05" class="form-label">Zip</label>
+          <input type="text" class="form-control" id="validationCustom05" required>
+          <div class="invalid-feedback">
+            Please provide a valid zip.
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+            <label class="form-check-label" for="invalidCheck">
+              Agree to terms and conditions
+            </label>
+            <div class="invalid-feedback">
+              You must agree before submitting.
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary" type="submit">Submit form</button>
+        </div>
+      </form> -->
+      
+    <div class="container bg-white py-3">
+      <div class="row">
+        <div class="col-12">
+          <input id="inp" class="form-control" />
+
+
+        </div>
+        <div class="col-12">
+          <input id="in" class="form-control" />
+
+
+        </div>
+        <div class="col-12">
+          <button class="btn btn-warning" id="addition">
+            + 
+          </button>
+          <button class="btn btn-warning" id="subtraction">
+            - 
+          </button>
+          <button class="btn btn-warning" id="multiply">
+            * 
+          </button>
+          <button class="btn btn-warning" id="division">
+            /
+          </button>
+        </div>
+         <div class="col-12" id="out">
+
+         </div>
+
+         
+      </div>
+
+    </div>
+
+      <script src="script.js"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" 
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" 
+    crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" 
+    integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" 
+    crossorigin="anonymous"></script>
+</body>
+</html>
